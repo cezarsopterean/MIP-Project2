@@ -1,0 +1,118 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Project2.MainPage"
+    Title="My Book Tracker">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <Label Text="Book Tracker"
+               FontSize="28"
+               HorizontalOptions="Center" />
+
+        <!-- Book List -->
+        <CollectionView x:Name="BookList"
+                        SelectionMode="Single"
+                        HeightRequest="250">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame x:Name="BookFrame"
+                           Loaded="OnBookFrameLoaded"
+                           Padding="10"
+                           Margin="5"
+                           BorderColor="#CCCCCC"
+                           CornerRadius="8">
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="BookStates">
+
+                                <!-- Default -->
+                                <VisualState x:Name="Default">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor"
+                                                Value="{AppThemeBinding Light='#FFFFFF', Dark='#1E1E1E'}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+
+                                <!-- In Progress -->
+                                <VisualState x:Name="InProgress">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="#F2D24B" />
+                                    </VisualState.Setters>
+                                </VisualState>
+
+                                <!-- Read -->
+                                <VisualState x:Name="Read">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="#7AC47A" />
+                                    </VisualState.Setters>
+                                </VisualState>
+
+                                <!-- Selected -->
+                                <VisualState x:Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="#3A3A3A" />
+                                    </VisualState.Setters>
+                                </VisualState>
+
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Label Text="{Binding DisplayText}"
+                               TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Buttons -->
+        <VerticalStackLayout Spacing="10"
+                             HorizontalOptions="Center">
+
+            <Button x:Name="ToggleBookStatusButton"
+                    Text="Toggle Read Status"
+                    WidthRequest="200" />
+
+            <Button x:Name="AddNewBookButton"
+                    Text="Add New Book"
+                    WidthRequest="200" />
+
+            <Button x:Name="DeleteBookButton"
+                    Text="Remove Selected Book"
+                    WidthRequest="200"
+                    TextColor="White">
+
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="IndianRed" />
+                                </VisualState.Setters>
+                            </VisualState>
+
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#FF7A7A" />
+                                </VisualState.Setters>
+                            </VisualState>
+
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#CC4C4C" />
+                                </VisualState.Setters>
+                            </VisualState>
+
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+
+            </Button>
+
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>

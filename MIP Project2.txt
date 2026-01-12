@@ -1,0 +1,2 @@
+	Scopul aplicatiei este sa salveze titluri de carti introduse de utilizator intr-o lista
+si sa arate vizual statusul fiecarui element setat manual de utilizator

@@ -1,0 +1,26 @@
+1.	first create a basic UI for a personal book tracker app, without a functionlity for now. 
+It must have a selection field for added books, a mark as read/unread button, an add book 
+button and delete book button
+
+2.	now make it so the buttons have a hover effect, and change each button name so it's 
+function is more intuitive
+
+3.	make the selection field be a scroll field
+
+4.	now the logic for the add button, the user should input the book name, author and the 
+publishing year
+
+5.	now make it so u can select a book with a highlight effect upon selection
+	
+6.	implement the logic for the delete button so it deletes only the currently selected 
+item, and if none selected display an error message saying nothing was selected
+
+7.	write the logic for the toggle read button and add an in prograss tag for the 2nd
+state and a tick badge for the complete state
+
+8.	make it so the highlighted element turns yellow when in progress and green when read
+
+9.	change the highlight colors on each status to be darker
+	
+10.	make it so the elements and their status is saved in a txt file and load them on app 
+launch
